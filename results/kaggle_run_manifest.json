@@ -1,0 +1,12 @@
+{
+  "created_utc": "2026-11-07T23:10:38+00:00",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "timm": "1.0.30",
+  "data_root": "/kaggle/input/competitions/histopathologic-cancer-detection",
+  "epochs": 5,
+  "batch_size": 128,
+  "stain_norm": true,
+  "seed": 42,
+  "best_pt_sha256": "bc4ad6167cdeb879aecdd1afb4bb0e50234365f8ca4ffc805fce18ab29181285"
+}

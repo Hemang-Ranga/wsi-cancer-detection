@@ -1,0 +1,104 @@
+{
+  "slide": {
+    "file": "patient_099_node_3.tif",
+    "vendor": "philips",
+    "level0_dimensions": [
+      131072,
+      90112
+    ],
+    "level_count": 9,
+    "level_dimensions": [
+      [
+        131072,
+        90112
+      ],
+      [
+        65536,
+        45056
+      ],
+      [
+        32768,
+        22528
+      ],
+      [
+        16384,
+        11264
+      ],
+      [
+        8192,
+        5632
+      ],
+      [
+        4096,
+        2816
+      ],
+      [
+        2048,
+        1408
+      ],
+      [
+        1024,
+        704
+      ],
+      [
+        512,
+        352
+      ]
+    ],
+    "level_downsamples": [
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0,
+      128.0,
+      256.0
+    ],
+    "level_mpp": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0,
+      64.0
+    ],
+    "mpp": 0.25,
+    "mpp_source": "openslide.mpp-x/y metadata",
+    "objective_power": null,
+    "physical_size_mm": [
+      32.77,
+      22.53
+    ]
+  },
+  "resolution": {
+    "target_mpp": 0.972,
+    "read_level": 2,
+    "read_level_downsample": 4.0,
+    "read_level_mpp": 1.0,
+    "patch_mpp": 1.0,
+    "resampled_after_read": false,
+    "level0_px_per_patch_px": 4.0,
+    "patch_field_of_view_um": 96.0,
+    "label_region_um": 32.0
+  },
+  "tissue": {
+    "method": "Otsu threshold on HSV saturation + morphological clean-up",
+    "otsu_threshold": 33.0,
+    "mask_mpp": 8.0,
+    "tissue_area_mm2": 89.94
+  },
+  "patches": {
+    "patch_size": 96,
+    "stride": 32,
+    "min_tissue_fraction": 0.5,
+    "grid_positions": 717444,
+    "extracted_tissue_patches": 88107,
+    "skipped_background_patches": 629337
+  },
+  "total_seconds": 0.54
+}

@@ -1,0 +1,67 @@
+# Central configuration for training, evaluation and whole-slide inference.
+# Any value can be overridden from the command line, e.g.
+#   python train.py --set train.epochs=3 data.subset=20000
+
+seed: 42
+
+data:
+  root: data/kaggle              # contains train/ (*.tif patches) and train_labels.csv
+  image_dir: train
+  labels_csv: train_labels.csv
+  val_fraction: 0.2              # stratified, seeded hold-out split of the labelled Kaggle data
+  subset: null                   # int -> stratified subset (quick experiments / smoke tests)
+  num_workers: 4
+
+augmentation:
+  # Geometric augmentation is restricted to the dihedral group D4 (90-degree rotations + flips),
+  # which maps the central 32x32 label region onto itself. Colour jitter adds stain robustness.
+  color_jitter: {brightness: 0.2, contrast: 0.2, saturation: 0.2, hue: 0.05}
+
+stain_norm:
+  enabled: true                  # Macenko normalisation (applied in training AND inference)
+  reference: assets/macenko_reference.png
+  Io: 240                        # transmitted-light intensity
+  alpha: 1.0                     # percentile for robust stain-angle extremes
+  beta: 0.15                     # optical-density threshold for "tissue" pixels
+
+model:
+  name: resnet50.a1_in1k         # timm ResNet-50, ImageNet-1k pretrained
+  pretrained: true
+  drop_rate: 0.2                 # dropout before the classifier
+
+train:
+  epochs: 5
+  batch_size: 128
+  lr: 3.0e-4
+  weight_decay: 1.0e-2
+  warmup_epochs: 0.3             # linear warm-up, then cosine decay to 0 (per step)
+  amp: true                      # float16 autocast + GradScaler (T4 has fast FP16, no fast BF16)
+  channels_last: true
+  log_every: 100
+  checkpoint_dir: checkpoints
+  results_dir: results
+
+eval:
+  threshold: 0.5                 # fixed; not tuned on the validation data
+  tta: none                      # none | flips (4 views) | d4 (8 views)
+  batch_size: 512
+
+wsi:
+  target_mpp: 0.972              # Kaggle/PCam patches: 0.243 um/px (40x) scans downsampled 4x (~10x)
+  mpp_tolerance: 0.05            # read a pyramid level natively if its MPP is within +-5 % of the target
+  fallback_mpp: null             # level-0 MPP to assume if the slide carries no MPP metadata
+  patch_size: 96
+  stride: 32                     # 32 => the central 32x32 label regions tile the tissue exactly
+  tile_patches: 16               # tile = 16x16 patch positions read with one OpenSlide call
+  thumbnail_size: 2048           # longest side of the display thumbnail
+  tissue_mpp: 8.0                # resolution (um/px) at which the Otsu tissue mask is computed
+  min_tissue_fraction: 0.5       # keep a patch if >= 50 % of its central 32x32 region is tissue
+  min_saturation: 15             # tissue pixels must also exceed this HSV saturation (0-255)
+  min_component_um2: 50000       # drop tissue fragments smaller than this area (dust, debris)
+  batch_size: 512
+  num_workers: 0                 # DataLoader worker processes (0 = read in-process; see read_threads)
+  read_threads: 2                # background threads prefetching tiles when num_workers == 0
+  stain_estimation: patch        # "patch" = per-patch estimate, identical to training; "slide" = one per slide
+  threshold: 0.5
+  tta: none
+  output_dir: results/wsi

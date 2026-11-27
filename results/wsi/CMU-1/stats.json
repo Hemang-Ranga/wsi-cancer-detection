@@ -1,0 +1,93 @@
+{
+  "slide": {
+    "file": "CMU-1.svs",
+    "vendor": "aperio",
+    "level0_dimensions": [
+      46000,
+      32914
+    ],
+    "level_count": 3,
+    "level_dimensions": [
+      [
+        46000,
+        32914
+      ],
+      [
+        11500,
+        8228
+      ],
+      [
+        2875,
+        2057
+      ]
+    ],
+    "level_downsamples": [
+      1.0,
+      4.0001,
+      16.0005
+    ],
+    "level_mpp": [
+      0.499,
+      1.9961,
+      7.9842
+    ],
+    "mpp": 0.499,
+    "mpp_source": "openslide.mpp-x/y metadata",
+    "objective_power": "20",
+    "physical_size_mm": [
+      22.95,
+      16.42
+    ]
+  },
+  "resolution": {
+    "target_mpp": 0.972,
+    "read_level": 0,
+    "read_level_downsample": 1.0,
+    "read_level_mpp": 0.499,
+    "patch_mpp": 0.972,
+    "resampled_after_read": true,
+    "level0_px_per_patch_px": 1.9479,
+    "patch_field_of_view_um": 93.3,
+    "label_region_um": 31.1
+  },
+  "tissue": {
+    "method": "Otsu threshold on HSV saturation + morphological clean-up",
+    "otsu_threshold": 44.0,
+    "mask_mpp": 8.0,
+    "tissue_area_mm2": 69.79
+  },
+  "patches": {
+    "patch_size": 96,
+    "stride": 32,
+    "min_tissue_fraction": 0.5,
+    "grid_positions": 386610,
+    "extracted_tissue_patches": 72310,
+    "skipped_background_patches": 314300
+  },
+  "inference": {
+    "device": "NVIDIA GeForce RTX 2050 (4.0 GiB)",
+    "batch_size": 512,
+    "tta": "none",
+    "num_workers": 0,
+    "stain_normalization": "Macenko, per-patch estimate",
+    "inference_seconds": 78.33,
+    "patches_per_second": 923.2
+  },
+  "predictions": {
+    "threshold": 0.5,
+    "positive_patches": 54386,
+    "positive_patch_percent": 75.21,
+    "tumor_positive_tissue_percent": 75.21,
+    "tumor_positive_area_mm2_estimate": 52.616,
+    "analysed_tissue_area_mm2": 69.96,
+    "mean_probability": 0.7324,
+    "max_probability": 1.0,
+    "note": "Patch-level estimate: the share of analysed tissue, in units of 32x32-px patch centre regions (~31 um at 0.97 um/px), whose patch was classified tumour-positive at the given threshold. It is not a pixel-accurate tumour segmentation and not a validated clinical measurement."
+  },
+  "total_seconds": 79.22,
+  "checkpoint": {
+    "path": "checkpoints/best.pt",
+    "epoch": 5,
+    "val_roc_auc": 0.9889553793624474
+  }
+}

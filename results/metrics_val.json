@@ -1,0 +1,26 @@
+{
+  "roc_auc": 0.9889553793624474,
+  "accuracy": 0.9543915464151801,
+  "sensitivity": 0.9335689838972114,
+  "specificity": 0.9685661905125659,
+  "precision": 0.9528690871606917,
+  "f1": 0.9431203060790704,
+  "bce_loss": 0.12470597986314196,
+  "threshold": 0.5,
+  "n": 44005,
+  "n_positive": 17823,
+  "confusion_matrix": [
+    [
+      25359,
+      823
+    ],
+    [
+      1184,
+      16639
+    ]
+  ],
+  "checkpoint": "checkpoints/best.pt",
+  "epoch": 5,
+  "tta": "none",
+  "device": "Tesla T4 (14.6 GiB)"
+}

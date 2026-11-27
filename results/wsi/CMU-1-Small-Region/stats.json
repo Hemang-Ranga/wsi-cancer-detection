@@ -1,0 +1,81 @@
+{
+  "slide": {
+    "file": "CMU-1-Small-Region.svs",
+    "vendor": "aperio",
+    "level0_dimensions": [
+      2220,
+      2967
+    ],
+    "level_count": 1,
+    "level_dimensions": [
+      [
+        2220,
+        2967
+      ]
+    ],
+    "level_downsamples": [
+      1.0
+    ],
+    "level_mpp": [
+      0.499
+    ],
+    "mpp": 0.499,
+    "mpp_source": "openslide.mpp-x/y metadata",
+    "objective_power": "20",
+    "physical_size_mm": [
+      1.11,
+      1.48
+    ]
+  },
+  "resolution": {
+    "target_mpp": 0.972,
+    "read_level": 0,
+    "read_level_downsample": 1.0,
+    "read_level_mpp": 0.499,
+    "patch_mpp": 0.972,
+    "resampled_after_read": true,
+    "level0_px_per_patch_px": 1.9479,
+    "patch_field_of_view_um": 93.3,
+    "label_region_um": 31.1
+  },
+  "tissue": {
+    "method": "Otsu threshold on HSV saturation + morphological clean-up",
+    "otsu_threshold": 45.0,
+    "mask_mpp": 8.03,
+    "tissue_area_mm2": 0.56
+  },
+  "patches": {
+    "patch_size": 96,
+    "stride": 32,
+    "min_tissue_fraction": 0.5,
+    "grid_positions": 1485,
+    "extracted_tissue_patches": 551,
+    "skipped_background_patches": 934
+  },
+  "inference": {
+    "device": "NVIDIA GeForce RTX 2050 (4.0 GiB)",
+    "batch_size": 512,
+    "tta": "none",
+    "num_workers": 0,
+    "stain_normalization": "Macenko, per-patch estimate",
+    "inference_seconds": 1.15,
+    "patches_per_second": 477.6
+  },
+  "predictions": {
+    "threshold": 0.5,
+    "positive_patches": 238,
+    "positive_patch_percent": 43.19,
+    "tumor_positive_tissue_percent": 43.19,
+    "tumor_positive_area_mm2_estimate": 0.23,
+    "analysed_tissue_area_mm2": 0.53,
+    "mean_probability": 0.4292,
+    "max_probability": 0.9999,
+    "note": "Patch-level estimate: the share of analysed tissue, in units of 32x32-px patch centre regions (~31 um at 0.97 um/px), whose patch was classified tumour-positive at the given threshold. It is not a pixel-accurate tumour segmentation and not a validated clinical measurement."
+  },
+  "total_seconds": 1.85,
+  "checkpoint": {
+    "path": "checkpoints/best.pt",
+    "epoch": 5,
+    "val_roc_auc": 0.9889553793624474
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "patches": [
+    "patient_099_node_3.tif:row221_col775",
+    "patient_099_node_3.tif:row176_col859",
+    "patient_099_node_3.tif:row566_col889",
+    "patient_099_node_3.tif:row190_col806",
+    "patient_099_node_3.tif:row192_col631",
+    "patient_099_node_3.tif:row38_col799",
+    "patient_099_node_3.tif:row71_col681",
+    "patient_099_node_3.tif:row214_col787",
+    "patient_099_node_3.tif:row295_col747",
+    "patient_099_node_3.tif:row596_col932",
+    "patient_099_node_3.tif:row269_col774",
+    "patient_099_node_3.tif:row361_col930",
+    "patient_099_node_3.tif:row414_col741",
+    "patient_099_node_3.tif:row259_col673",
+    "patient_099_node_3.tif:row187_col840",
+    "patient_099_node_3.tif:row347_col921",
+    "patient_099_node_3.tif:row297_col643",
+    "patient_099_node_3.tif:row51_col762",
+    "patient_099_node_3.tif:row300_col763",
+    "patient_099_node_3.tif:row582_col872",
+    "patient_099_node_3.tif:row243_col803",
+    "patient_099_node_3.tif:row211_col731",
+    "patient_099_node_3.tif:row548_col858",
+    "patient_099_node_3.tif:row50_col781",
+    "patient_099_node_3.tif:row357_col805",
+    "patient_099_node_3.tif:row305_col899",
+    "patient_099_node_3.tif:row596_col832",
+    "patient_099_node_3.tif:row405_col857",
+    "patient_099_node_3.tif:row426_col778",
+    "patient_099_node_3.tif:row575_col840",
+    "patient_099_node_3.tif:row148_col681",
+    "patient_099_node_3.tif:row108_col628",
+    "patient_099_node_3.tif:row109_col766",
+    "patient_099_node_3.tif:row82_col684",
+    "patient_099_node_3.tif:row363_col906",
+    "patient_099_node_3.tif:row342_col837",
+    "patient_099_node_3.tif:row89_col662",
+    "patient_099_node_3.tif:row323_col898",
+    "patient_099_node_3.tif:row207_col727",
+    "patient_099_node_3.tif:row202_col857",
+    "patient_099_node_3.tif:row64_col799",
+    "patient_099_node_3.tif:row376_col790",
+    "patient_099_node_3.tif:row438_col811",
+    "patient_099_node_3.tif:row284_col796",
+    "patient_099_node_3.tif:row184_col737",
+    "patient_099_node_3.tif:row239_col686",
+    "patient_099_node_3.tif:row139_col626",
+    "patient_099_node_3.tif:row192_col637",
+    "patient_099_node_3.tif:row229_col719",
+    "patient_099_node_3.tif:row217_col822",
+    "patient_099_node_3.tif:row307_col715",
+    "patient_099_node_3.tif:row137_col643",
+    "patient_099_node_3.tif:row291_col865",
+    "patient_099_node_3.tif:row66_col772",
+    "patient_099_node_3.tif:row404_col882",
+    "patient_099_node_3.tif:row236_col750",
+    "patient_099_node_3.tif:row49_col803",
+    "patient_099_node_3.tif:row366_col766",
+    "patient_099_node_3.tif:row217_col801",
+    "patient_099_node_3.tif:row239_col684",
+    "patient_099_node_3.tif:row344_col646",
+    "patient_099_node_3.tif:row444_col858",
+    "patient_099_node_3.tif:row113_col772",
+    "patient_099_node_3.tif:row128_col682"
+  ],
+  "n_candidates": 1000,
+  "seed": 42,
+  "selection": "first 64 candidates (seeded order) with >= 70% tissue pixels (mean OD > beta) and above-median Laplacian variance",
+  "stain_matrix_HE": [
+    [
+      0.5864465832710266,
+      0.25685474276542664
+    ],
+    [
+      0.7085951566696167,
+      0.8601803183555603
+    ],
+    [
+      0.39239436388015747,
+      0.4405854046344757
+    ]
+  ],
+  "max_concentration_99pct": [
+    1.3878728151321411,
+    1.1684027910232544
+  ],
+  "cos_to_ruifrok": {
+    "H": 0.9927,
+    "E": 0.9194
+  }
+}
