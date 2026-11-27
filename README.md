@@ -208,7 +208,10 @@ The notebook writes the project modules (identical to this repository; regenerat
 patches, the full training, TTA evaluation and Grad-CAM, and packs `wsi_cancer_outputs.zip`.
 
 **2. Bring the outputs home.** Download `wsi_cancer_outputs.zip` from the notebook's *Output* tab and extract
-it into the project root. This creates `checkpoints/best.pt` and `results/…`.
+it into the project root. This creates `checkpoints/best.pt` and `results/…`. To skip retraining, download the
+checkpoint directly from the
+[v1.0 release](https://github.com/Hemang-Ranga/wsi-cancer-detection/releases/tag/v1.0) and place it at
+`checkpoints/best.pt`.
 
 **3. Sample slides.**
 ```bash
